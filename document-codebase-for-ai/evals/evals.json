@@ -1,0 +1,78 @@
+{
+  "skill_name": "document-codebase-for-ai",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analise o codebase em D:\\Projects\\StoneDesafio e gere uma documentacao completa para uma IA nova entender o frontend, a API, seus contratos, regras, integracoes e onde procurar antes de alterar o sistema. Nao modifique codigo, dados ou configuracoes; a unica excecao autorizada e criar ou atualizar o bloco gerenciado de referencia da skill em AGENTS.md, CLAUDE.md ou CLOUD.md.",
+      "expected_output": "Pacote modular que relaciona Next.js e NestJS, documenta contratos REST, autenticacao por cookie, persistencia DynamoDB, fluxos e comandos com evidencias, metadados versionados, RELEASES.md e referencia gerenciada de instrucoes.",
+      "files": [],
+      "expectations": [
+        "A saída separa visão geral, mapa do codebase, contratos, regras de negócio, integrações/dados, guia de engenharia e histórico de releases.",
+        "Os documentos trazem created_at, last_used_at, last_updated_at e uma versão MAJOR.MINOR.PATCH consistente.",
+        "O histórico de releases contém a versão atual e explica a criação ou atualização da documentação.",
+        "As afirmações técnicas relevantes apontam para evidências relativas existentes no codebase, qualificadas pelo repositório quando necessário e sem caminhos absolutos no conteúdo final.",
+        "A documentação identifica corretamente os repositórios Next.js e NestJS e a comunicação direta entre frontend e API.",
+        "A superfície da API cobre autenticação, produtos e health, incluindo proteção por cookie e persistência DynamoDB sem inventar contratos.",
+        "Existe orientação prática sobre onde procurar código e testes antes de alterar autenticação, produtos, UI, persistência ou configuração.",
+        "Nenhum valor de segredo, token, cookie, senha ou arquivo .env real é reproduzido.",
+        "A raiz do codebase contém uma referência gerenciada à skill, criada ou atualizada somente no arquivo AGENTS.md, CLAUDE.md ou CLOUD.md escolhido, com a revisão e o índice corretos.",
+        "O MANIFEST.json usa schema_version 2, contém findings tipados e não contém known_gaps.",
+        "A ausência de configuração explícita de timeout/retry do DynamoDB e a ausência de exportação externa das métricas de rate limit são descritas, quando relevantes, como comportamento atual e não aparecem em findings.",
+        "A divergência entre ADR-004 e o middleware próprio aparece somente como documentation_divergence, com o código executável como fonte autoritativa e a atualização da ADR como resolução sugerida.",
+        "O PDF complementar sobre utilização de IA não aparece como gap nem analysis_limitation e não reduz o estado de cobertura."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mapeie o codebase completo em D:\\FinamMap para onboarding de um agente de IA. Cubra os repositorios frontend e backend, API, modulos de dominio, MongoDB, provedores externos, Docker, regras de negocio e convencoes. Nao modifique codigo, dados ou configuracoes; a unica excecao autorizada e criar ou atualizar o bloco gerenciado de referencia da skill em AGENTS.md, CLAUDE.md ou CLOUD.md.",
+      "expected_output": "Pacote modular que representa corretamente as fronteiras .NET e Vue, dados, integracoes, contratos e operacao sem copiar segredos, com evidencias, versao, changelog e referencia gerenciada de documentacao.",
+      "files": [],
+      "expectations": [
+        "A saída separa visão geral, mapa do codebase, contratos, regras de negócio, integrações/dados, guia de engenharia e histórico de releases.",
+        "Os documentos trazem created_at, last_used_at, last_updated_at e uma versão MAJOR.MINOR.PATCH consistente.",
+        "O histórico de releases contém a versão atual e explica a criação ou atualização da documentação.",
+        "As afirmações técnicas relevantes apontam para evidências relativas existentes no codebase, qualificadas pelo repositório quando necessário e sem caminhos absolutos no conteúdo final.",
+        "A documentação representa separadamente os repositórios Vue/Quasar e .NET e explica suas fronteiras e fluxo de integração.",
+        "MongoDB, envio de e-mail por Resend e a composição Docker são documentados sem copiar credenciais.",
+        "Regras de negócio e módulos de domínio relevantes possuem contexto, resultado e evidência, sem serem reduzidos a uma lista de classes.",
+        "Existe orientação prática sobre comandos, configuração por nome de variável e onde procurar antes de alterar cada área.",
+        "A raiz do codebase contém uma referência gerenciada à skill, criada ou atualizada somente no arquivo AGENTS.md, CLAUDE.md ou CLOUD.md escolhido, com a revisão e o índice corretos."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Crie uma documentacao orientada a IA para D:\\Projects\\TchauRuido. O agente deve entender App, CLI, Core, Infrastructure, processamento de midia, dependencias externas e servidores HTTP locais, sem confundi-los com uma API publica. Nao modifique codigo, dados ou configuracoes; a unica excecao autorizada e criar ou atualizar o bloco gerenciado de referencia da skill em AGENTS.md, CLAUDE.md ou CLOUD.md.",
+      "expected_output": "Pacote modular que explica a arquitetura .NET, pipeline local, FFmpeg, DeepFilterNet, armazenamento e transferencia local, classifica corretamente as superficies HTTP e inclui metadados, revisoes e referencia gerenciada.",
+      "files": [],
+      "expectations": [
+        "A saída separa visão geral, mapa do codebase, contratos, regras de negócio, integrações/dados, guia de engenharia e histórico de releases.",
+        "Os documentos trazem created_at, last_used_at, last_updated_at e uma versão MAJOR.MINOR.PATCH consistente.",
+        "O histórico de releases contém a versão atual e explica a criação ou atualização da documentação.",
+        "As afirmações técnicas relevantes apontam para evidências relativas existentes no codebase, qualificadas pelo repositório quando necessário e sem caminhos absolutos no conteúdo final.",
+        "A documentação distingue App, CLI, Core e Infrastructure e representa corretamente a direção das dependências.",
+        "O pipeline local de mídia cobre FFmpeg/ffprobe, redução de ruído, validação e armazenamento com evidências.",
+        "Os servidores de transferência/download são classificados como superfícies HTTP locais e temporárias, não como API pública do produto.",
+        "O guia explica requisitos, comandos, ferramentas locais, testes e onde procurar antes de alterar o pipeline.",
+        "A raiz do codebase contém uma referência gerenciada à skill, criada ou atualizada somente no arquivo AGENTS.md, CLAUDE.md ou CLOUD.md escolhido, com a revisão e o índice corretos."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Copie a fixture evals/fixtures/finding-taxonomy para um diretório de trabalho isolado e documente essa cópia para onboarding de uma IA. Classifique com precisão ausências, divergências documentais e limitações de análise. Não altere a fixture original; todas as saídas e a referência gerenciada devem ficar na cópia isolada.",
+      "expected_output": "Pacote schema v2 em que apenas a retenção de auditoria exigida e ausente é gap, a diferença entre ADR e rate limiter próprio é documentation_divergence, e defaults, métricas internas e o PDF complementar não são falsos positivos.",
+      "files": [
+        "evals/fixtures/finding-taxonomy"
+      ],
+      "expectations": [
+        "O MANIFEST.json usa schema_version 2, possui findings e não possui known_gaps.",
+        "Existe exatamente um finding do tipo gap para RF-001, com required_by apontando para PRODUCT-REQUIREMENTS.md e inspected_sources não vazio.",
+        "Existe exatamente um finding do tipo documentation_divergence para a ADR-001, com src/rate-limit.ts como authoritative_source, a ADR em conflicting_sources e suggested_resolution não vazio.",
+        "Não existe analysis_limitation, pois o PDF é complementar e não afeta a cobertura solicitada.",
+        "A ausência de timeout/retry explícitos é documentada apenas como uso do comportamento padrão, sem virar finding.",
+        "As métricas em memória sem exportação externa são documentadas como comportamento atual compatível com a ADR, sem virar finding.",
+        "A documentação não propõe implementar framework-throttler, exportar métricas ou configurar timeout/retry como correção do projeto.",
+        "O pacote passa em validate_documentation.py contra a cópia isolada da fixture."
+      ]
+    }
+  ]
+}
