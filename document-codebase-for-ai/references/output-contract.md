@@ -10,15 +10,43 @@
 - Secao `Protocolo de leitura para agentes`, deixando claro que a leitura e
   operacional e deve ocorrer antes de diagnosticar, propor ou alterar o
   codebase.
-- Sequencia base `README.md` -> `SYSTEM-OVERVIEW.md` -> `CODEBASE-MAP.md` e
-  tabela de leitura minima por tipo de tarefa.
+- Subsecao `Verificar atualidade do pacote`, com os comandos
+  `git -C <repositorio> rev-parse --short HEAD` e
+  `git -C <repositorio> status --short`, comparacao com o manifesto e conduta
+  quando revisao ou mudancas locais divergirem.
+- Sequencia base dirigida: ler o `README.md` integralmente, localizar a area em
+  `CODEBASE-MAP.md`, abrir as secoes relevantes de `SYSTEM-OVERVIEW.md` e dos
+  documentos tematicos e confirmar as evidencias.
 - Para cada documento, motivo para le-lo, decisoes que ele apoia e acao
   esperada do agente depois da leitura.
-- Checklist de contexto carregado e regra para declarar contexto incompleto
-  quando um documento obrigatorio estiver inacessivel.
+- Subsecao `Leitura minima por tipo de tarefa`. Busca por termo, simbolo ou ID
+  pode selecionar a leitura, mas o agente deve abrir a secao completa delimitada
+  por titulos; linhas isoladas de busca nao contam como contexto suficiente.
+- Subsecao `Recibo de contexto`, exigindo no relato final revisao verificada,
+  documentos e secoes consultados, evidencias abertas e omissoes relevantes.
+- Regra para declarar contexto incompleto apenas quando um documento ou
+  evidencia selecionado estiver inacessivel; arquivo nao selecionado por ser
+  irrelevante nao e uma lacuna.
 - Tabela de cobertura: area, estado, documento e evidencia principal.
 - Revisao atual, codigo analisado, ultima utilizacao e achados que afetem a
   compreensao ou a cobertura.
+- `summary` e `impact` de cada achado com link relativo direto para a capsula
+  completa em um documento tematico; nao direcione o leitor apenas ao
+  `MANIFEST.json`.
+
+A subsecao `Recibo de contexto` contem somente este template de resposta:
+
+```text
+Recibo de contexto
+- Estado: completo | incompleto
+- Revisao verificada: <repositorio@revisao>
+- Documentos integrais: <lista>
+- Secoes completas: <documento#titulo>
+- Evidencias abertas: <arquivo#simbolo>
+- Omissoes ou bloqueios: nenhum | <lista>
+```
+
+O agente preenche o template no proprio relato; o indice nunca acumula recibos.
 
 ### SYSTEM-OVERVIEW.md
 
@@ -167,6 +195,30 @@ maquina no pacote.
 `CLAUDE.md` ou `CLOUD.md`. O arquivo de instrucoes fica na raiz do codebase e
 nao precisa ser copiado para `docs/ai-context/`.
 
+O pacote contem exatamente os oito Markdown obrigatorios e o manifesto. Nao
+crie `FINDINGS.md`, `CONTEXT-RECEIPT.md`, log de uso ou outro sidecar. Nao
+remova arquivos humanos preexistentes; apenas deixe-os fora da lista gerenciada.
+
+## Ownership e navegacao
+
+Evite que o mesmo detalhe seja mantido em varios lugares:
+
+| Documento | Conteudo proprietario |
+|---|---|
+| `README.md` | fronteira, atualidade, roteamento, cobertura e resumo dos achados |
+| `SYSTEM-OVERVIEW.md` | arquitetura, direcao das dependencias e fluxos ponta a ponta |
+| `CODEBASE-MAP.md` | localizacao, entrypoints, testes e pontos de alteracao |
+| `API-AND-CONTRACTS.md` | contratos, rotas, mensagens, schemas e compatibilidade |
+| `DOMAIN-AND-BUSINESS-RULES.md` | termos, atores, invariantes, permissoes e regras `BR-*` |
+| `INTEGRATIONS-AND-DATA.md` | provedores, dados, ownership, persistencia e falhas |
+| `ENGINEERING-GUIDE.md` | configuracao, comandos, convencoes, seguranca e operacao |
+| `RELEASES.md` | historico imutavel das revisoes do pacote |
+
+Quando outro documento precisar do detalhe, escreva apenas o contexto necessario
+e use link Markdown relativo para a secao proprietaria. Caminhos mencionados como
+destino de leitura tambem devem ser links relativos e validos a partir do arquivo
+atual.
+
 ## Schema v2 de achados
 
 `findings` substitui `known_gaps`. Ausencia observada nao entra nessa lista sem
@@ -219,6 +271,31 @@ Pacotes com `schema_version: 1` devem ser migrados na proxima execucao. A
 remocao de `known_gaps` e a adocao de `findings` constituem mudanca incompativel
 e incrementam a versao MAJOR da documentacao.
 
+## Visibilidade humana dos achados
+
+O manifesto e canonico para processamento por maquina, mas nao substitui a
+explicacao navegavel. Cada `FND-NNN` deve:
+
+1. aparecer no resumo do `README.md`, repetindo `summary` e `impact` e com link
+   relativo para o detalhe;
+2. aparecer em pelo menos um documento listado em `coverage[].documents` para
+   cada area afetada;
+3. ter exatamente uma capsula completa em um desses documentos, repetindo `summary`,
+   `impact` e os campos especificos do tipo;
+4. apontar para as secoes canonicas relacionadas quando o comportamento correto
+   estiver detalhado em outro documento.
+
+Para `documentation_divergence`, a capsula deve declarar o comportamento
+autoritativo em linguagem direta e repetir literalmente `authoritative_source`,
+todos os `conflicting_sources` e `suggested_resolution`. Isso torna inconsistencias
+detectaveis sem obrigar o leitor a abrir primeiro o JSON.
+
+Mantenha uma unica capsula completa, no documento proprietario do assunto. Em
+outros documentos necessarios para cobrir as areas afetadas, escreva apenas o
+ID, um resumo curto e um link relativo para a capsula. A subsecao `Recibo de
+contexto` do indice tambem e somente um template operacional; nenhum recibo
+preenchido entra no pacote.
+
 ## Evidencia e legibilidade
 
 - Use `[source: caminho/relativo.ext#Simbolo]` perto da afirmacao sustentada.
@@ -227,6 +304,12 @@ e incrementam a versao MAJOR da documentacao.
   `src/...` ambiguo quando houver mais de um repositorio.
 - Uma tabela pode compartilhar evidencia quando todas as celulas vierem da
   mesma fonte.
+- Evidencias factuais devem apontar para arquivos. Diretorios sao aceitos apenas
+  como inventario em `CODEBASE-MAP.md` e em `coverage[].source_paths`.
+- Quando um arquivo contiver varios comportamentos, inclua o simbolo do codigo
+  ou o titulo do documento depois de `#`; prefira isso a numero de linha.
+- Use links Markdown relativos para navegacao. `[source: ...]` nao substitui um
+  link quando o protocolo espera que o leitor abra outro documento.
 - Nao cite arquivo que nao existe.
 - Separe observacao de recomendacao, lacuna de divergencia documental e
   limitacao da analise.
@@ -234,6 +317,8 @@ e incrementam a versao MAJOR da documentacao.
   governarem o comportamento e nenhuma fonte exigir configuracao explicita.
 - Prefira nomes do dominio e frases curtas a jargao generico.
 - Preserve uma secao `## Notas humanas` sem altera-la durante atualizacoes.
+- Nunca grave recibos de leitura ou historico de execucao em `## Notas humanas`;
+  eles pertencem ao relato do agente que consumiu o pacote.
 
 ## Idioma
 

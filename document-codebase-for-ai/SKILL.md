@@ -66,18 +66,34 @@ O pacote obrigatorio e:
 8. `RELEASES.md`
 9. `MANIFEST.json`
 
+Mantenha exatamente esses nove artefatos gerenciados. Nao crie sidecars como
+`FINDINGS.md`, `CONTEXT-RECEIPT.md` ou logs de leitura. Preserve arquivos
+humanos preexistentes fora do contrato e nao os trate como gerenciados.
+
 Use Markdown direto, tabelas compactas e diagramas Mermaid somente quando
 reduzirem ambiguidade. O indice deve continuar curto, mas precisa funcionar
 como um protocolo operacional de onboarding: links soltos ou uma lista de
 titulos nao sao suficientes para orientar outro agente a ler o pacote.
 
+Cada documento tem uma responsabilidade principal para evitar repeticao:
+
+- `README.md`: fronteira, atualidade, roteamento, cobertura e resumo dos achados;
+- `SYSTEM-OVERVIEW.md`: arquitetura, dependencias e fluxos ponta a ponta;
+- `CODEBASE-MAP.md`: localizacao, entrypoints, testes e pontos de alteracao;
+- documentos tematicos: somente contratos, regras, dados ou operacao de sua
+  responsabilidade.
+
+Quando uma informacao ja estiver explicada no documento proprietario, use um
+link relativo para a secao canonica em vez de repetir o detalhe.
+
 O `README.md` deve conter uma secao chamada `## Protocolo de leitura para
-agentes`. Essa secao nao e um indice opcional. Explique que o agente deve
-abrir e ler os documentos antes de diagnosticar, propor ou executar uma
-alteracao no codebase. Para cada documento, informe o que ele permite decidir
-e em que tipo de tarefa ele e indispensavel. Inclua tambem uma tabela de
-leitura minima por tipo de tarefa e um checklist curto para o agente confirmar
-que o contexto foi carregado.
+agentes`. Essa secao nao e um indice opcional. Inclua as subsecoes
+`### Verificar atualidade do pacote`, `### Leitura minima por tipo de tarefa` e
+`### Recibo de contexto`. O agente deve ler o indice integralmente, verificar a
+revisao, localizar a tarefa no mapa, ler as secoes tematicas completas
+selecionadas e abrir as evidencias relevantes antes de concluir. Leitura
+dirigida e valida; uma linha isolada de busca nao substitui a secao que a
+contextualiza.
 
 ## Fonte de verdade e evidencia
 
@@ -131,6 +147,24 @@ prefixo registrado em `MANIFEST.json` (por exemplo,
 `api/src/auth/auth.controller.ts#AuthController`). Prefira caminho e simbolo a
 numero de linha, pois linhas mudam com frequencia.
 
+Use links Markdown relativos para navegacao entre documentos e para artefatos
+que o protocolo manda abrir. Reserve `[source: ...]` para evidencia. Evidencia
+de afirmacao factual deve apontar para um arquivo e, quando o arquivo contiver
+mais de um comportamento relevante, para um simbolo ou titulo. Diretorios sao
+aceitos apenas como inventario no `CODEBASE-MAP.md` e em `coverage.source_paths`.
+
+Todo achado deve aparecer no resumo do `README.md`, repetindo `summary` e
+`impact`, e em pelo menos um documento
+tematico associado a cada area afetada; o `MANIFEST.json` continua sendo a fonte
+estruturada, mas nao pode ser o unico lugar com a explicacao. Mantenha uma
+capsula completa unica em um dos documentos tematicos, contendo ID, resumo,
+comportamento autoritativo ou ausencia/limitacao confirmada, impacto, fontes,
+resolucao sugerida quando aplicavel e links para as secoes canonicas. Para
+`documentation_divergence`, repita literalmente `authoritative_source`, cada
+item de `conflicting_sources` e `suggested_resolution` para permitir validacao
+de consistencia. Nos demais documentos associados a areas afetadas, inclua
+somente o ID, um resumo curto e um link para a capsula proprietaria.
+
 ## Seguranca da coleta
 
 - Respeite `.gitignore` e exclua dependencias, caches, builds, binarios,
@@ -163,25 +197,54 @@ Se disponivel, execute `scripts/inventory_codebase.py <raiz>` para obter um
 inventario inicial. O inventario orienta a investigacao; ele nao substitui a
 leitura do codigo.
 
+Para cada repositorio Git, capture a revisao e as mudancas locais com:
+
+```text
+git -C <repositorio> rev-parse --short HEAD
+git -C <repositorio> status --short
+```
+
+Compare a revisao com `source_repositories[].revision`. Se ela divergir, ou se
+houver mudancas locais nas areas relevantes, trate o pacote existente como
+potencialmente obsoleto, consulte o codigo e amplie a varredura antes de
+atualizar a documentacao. Use a hora local real informada pelo ambiente, com
+timezone; nunca estime uma data futura.
+
 Ao produzir ou atualizar o pacote, trate a navegacao do `README.md` como parte
 do contrato de uso. O protocolo deve orientar a seguinte sequencia:
 
-1. ler o proprio `README.md` para identificar a fronteira, a revisao e a
-   cobertura do pacote;
-2. ler `SYSTEM-OVERVIEW.md` e `CODEBASE-MAP.md` antes de procurar uma classe ou
-   arquivo isolado, para evitar conclusoes fora da camada ou do repositorio
-   correto;
-3. ler os documentos tematicos relacionados ao pedido, seguindo a tabela de
-   leitura minima;
-4. consultar o codigo, os testes e a configuracao apontados pelas evidencias;
-5. registrar no relato final quais documentos foram consultados e qualquer
-   documento que nao pode ser lido.
+1. ler o proprio `README.md` integralmente para identificar fronteira, revisao,
+   cobertura, roteamento e achados;
+2. executar o gate de atualidade para cada repositorio e comparar o resultado
+   com o manifesto;
+3. usar `CODEBASE-MAP.md` para localizar a area e abrir em
+   `SYSTEM-OVERVIEW.md` apenas as secoes de arquitetura ou fluxo que afetem a
+   tarefa;
+4. selecionar os documentos tematicos pela tabela de leitura minima; busca por
+   termo, simbolo ou ID e permitida, desde que o agente leia a secao completa
+   delimitada por titulos, nao apenas as linhas encontradas;
+5. consultar o codigo, os testes e a configuracao apontados pelas evidencias;
+6. registrar no relato final um recibo curto com revisao verificada, documentos
+   e secoes consultados, evidencias abertas e omissoes relevantes.
 
-Deixe explicito no README que repetir os nomes dos arquivos, clicar somente no
-primeiro link ou confiar apenas no resumo do indice nao conta como leitura. Se
-um agente nao conseguir abrir um documento obrigatorio, ele deve declarar o
-contexto como incompleto, investigar a causa e nao apresentar a analise como
-cobertura completa.
+No `README.md`, a subsecao `### Recibo de contexto` deve conter apenas a
+instrucao e este formato, nunca um registro preenchido:
+
+```text
+Recibo de contexto
+- Estado: completo | incompleto
+- Revisao verificada: <repositorio@revisao>
+- Documentos integrais: <lista>
+- Secoes completas: <documento#titulo>
+- Evidencias abertas: <arquivo#simbolo>
+- Omissoes ou bloqueios: nenhum | <lista>
+```
+
+Nao registrar esse recibo em `## Notas humanas`: essa secao e contexto duravel
+do projeto, nao telemetria de execucao. Um documento nao selecionado por ser
+irrelevante nao torna o contexto incompleto. Se um documento ou evidencia
+selecionado nao puder ser aberto, o agente deve declarar a limitacao e nao
+apresentar a analise como cobertura completa.
 
 ### 2. Mapear arquitetura e navegacao
 
@@ -273,7 +336,11 @@ Corrija falhas antes de entregar. Depois, confira manualmente:
 - achados tem classificacao, base e impacto coerentes;
 - ausencias sem obrigacao explicita nao foram promovidas a `gap`;
 - divergencias documentais e limitacoes de analise nao aparecem como lacunas;
+- cada achado esta resumido no indice e explicado em documento tematico, sem
+  depender exclusivamente do manifesto;
 - links e ordem de leitura funcionam;
+- o gate de atualidade e o recibo de contexto estao presentes no indice;
+- evidencias factuais apontam para arquivos, nao apenas diretorios;
 - metadados e revisao sao consistentes em todo o pacote;
 - `RELEASES.md` explica o que mudou e por que a versao subiu;
 - `AGENTS.md`, `CLAUDE.md` ou `CLOUD.md` contem a referencia atualizada quando

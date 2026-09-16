@@ -26,9 +26,32 @@ managed_by: document-codebase-for-ai
   documentos e no manifesto.
 - `source_revision`: revisao Git curta por repositorio. Quando Git nao estiver
   disponivel, use `fingerprint:<sha256-curto>`.
-- `status`: `current`, `partial` ou `stale`.
+- `status`: `current` quando todas as revisoes registradas correspondem ao codigo
+  analisado; `partial` quando uma fonte selecionada nao pode ser coberta; ou
+  `stale` quando uma revisao diverge e o pacote ainda nao foi atualizado.
 
 Use data e hora ISO 8601 com timezone. Nao use apenas a data local sem offset.
+Obtenha o horario do ambiente no momento da execucao; nenhum timestamp pode
+estar no futuro alem de uma tolerancia operacional de cinco minutos.
+
+## Gate de atualidade
+
+Para cada item de `source_repositories`, execute a partir da raiz documentada:
+
+```text
+git -C <repositorio> rev-parse --show-toplevel
+git -C <repositorio> rev-parse --short HEAD
+git -C <repositorio> status --short
+```
+
+Confirme que `--show-toplevel` corresponde exatamente a raiz declarada; isso
+evita confundir um diretorio comum com o repositorio pai. Compare o hash com
+`revision` e avalie em `status --short` apenas mudancas
+fora do pacote gerenciado e do bloco de referencia. Revisao diferente ou mudanca
+local em area relevante significa que o leitor deve tratar o pacote como
+potencialmente obsoleto, consultar o codigo e declarar a limitacao ate que a
+documentacao seja atualizada. Se Git nao estiver disponivel, compare o
+`fingerprint:<sha256-curto>` pelo mesmo processo usado na geracao.
 
 ## Regra de versao
 
@@ -44,6 +67,10 @@ Use `MAJOR.MINOR.PATCH`:
 
 Quando mais de uma categoria ocorrer, aplique a maior. Uma execucao sem mudanca
 material nao altera a versao.
+
+Uma atualizacao causada apenas por mudanca no protocolo de leitura, navegacao,
+visibilidade dos achados ou outra melhoria deste contrato e `PATCH`. O schema 2
+permanece inalterado.
 
 ## RELEASES.md
 
@@ -80,8 +107,8 @@ anteriores, exceto para corrigir erro factual com uma nota explicita.
   encontrado na configuracao ou no codigo analisado.
 
 ### Divergencias documentais
-- `FND-004` — A ADR cita a biblioteca anterior; a implementacao ativa e a fonte
-  autoritativa e a ADR deve ser atualizada.
+- [`FND-004`](SYSTEM-OVERVIEW.md#fnd-004) — A ADR cita a biblioteca anterior;
+  veja a capsula tematica para a fonte autoritativa e a resolucao.
 
 ### Limitacoes da analise
 - Nenhuma.

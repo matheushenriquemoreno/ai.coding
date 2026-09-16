@@ -27,10 +27,14 @@ titulo `## Contexto do codebase para IA` e uma instrução para ler
 
 A skill gera `docs/ai-context/`, com um indice curto e documentos tematicos.
 O `README.md` gerado contem um `Protocolo de leitura para agentes`: a ordem de
-leitura e uma instrucao operacional, nao apenas uma lista de links. O agente
-deve abrir os documentos-base antes de investigar ou alterar o codebase, usar a
-tabela de leitura minima para selecionar os documentos tematicos e declarar o
-contexto como incompleto se um documento obrigatorio nao puder ser lido.
+leitura e uma instrucao operacional, nao apenas uma lista de links. O agente le
+o indice integralmente, confere a revisao Git, usa o mapa para selecionar secoes
+tematicas completas e confirma as evidencias no codigo. Busca dirigida e valida;
+ler apenas a linha encontrada nao e.
+
+Ao concluir, o agente registra na propria resposta um recibo curto com revisao,
+secoes consultadas, evidencias abertas e omissoes. Esse historico nunca e salvo
+em `## Notas humanas`.
 Cada documento possui metadados com:
 
 - data de criacao;
@@ -48,6 +52,10 @@ O manifesto atual usa `schema_version: 2` e a lista tipada `findings`. Pacotes
 anteriores com `known_gaps` sao migrados durante a proxima execucao, com
 reavaliacao de cada item para evitar falsos positivos.
 
+Cada achado tambem aparece no indice com resumo e impacto e em documento
+tematico da area, com uma unica capsula navegavel de contexto, impacto, fontes e resolucao. O manifesto continua
+canonico para maquina, mas deixa de ser o unico lugar com os detalhes decisivos.
+
 Quando a referencia da skill nao existir, a execucao adiciona um bloco
 gerenciado ao arquivo de instrucoes existente ou cria um `AGENTS.md` minimo. Em
 mudancas estruturais, esse bloco recebe a nova revisao e data.
@@ -59,5 +67,6 @@ mudancas estruturais, esse bloco recebe a nova revisao e data.
 - Lacunas exigem uma obrigacao explicita; divergencias documentais e limitacoes
   de analise recebem classificacoes proprias.
 - Caminhos e simbolos tornam cada informacao rastreavel.
-- Leitura progressiva evita carregar todo o contexto de uma vez.
+- Links relativos tornam documentos relacionados diretamente navegaveis.
+- Leitura dirigida por secao evita carregar todo o contexto de uma vez.
 - Segredos e dados pessoais nunca entram na documentacao.
