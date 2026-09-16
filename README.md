@@ -20,3 +20,13 @@ A pasta [`Spec-driven-development/`](Spec-driven-development/) contém o fluxo p
 | `fix-bug` | Investiga e corrige defeitos sem tratar suposição como causa confirmada |
 
 Para entender detalhadamente como as skills funcionam em conjunto, o fluxo completo de desenvolvimento, a rastreabilidade ponta a ponta e as regras de ouro do SDD, consulte o [README do Spec-driven-development](Spec-driven-development/README.md).
+
+## Skills independentes
+
+| Skill | Responsabilidade |
+|-------|------------------|
+| `document-codebase-for-ai` | Mapeia um codebase existente e gera documentacao versionada de arquitetura, componentes, contratos, regras, integracoes, dados e operacao para onboarding de agentes de IA |
+
+`document-codebase-for-ai` produz um pacote de leitura progressiva em
+`docs/ai-context/`, com metadados de criacao, ultima utilizacao, revisao atual e
+um `RELEASES.md` que explica cada atualizacao.
